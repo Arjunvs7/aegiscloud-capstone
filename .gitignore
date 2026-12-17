@@ -1,0 +1,25 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!terraform.tfvars.example
+
+# Credentials and secrets
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+vault-password.txt
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
