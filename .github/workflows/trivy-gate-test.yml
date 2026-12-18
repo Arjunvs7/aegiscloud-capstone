@@ -1,0 +1,24 @@
+name: AegisCloud - Security Gate Negative Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-gate-test:
+    name: Test Blocking Vulnerable Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scan vulnerable Alpine image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: alpine:3.24
+          format: table
+          scanners: vuln
+          vuln-type: os
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
