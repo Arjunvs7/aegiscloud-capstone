@@ -1,0 +1,57 @@
+name: AegisCloud - Trivy Security Scan
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - ".github/workflows/trivy-scan.yml"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-scan:
+    name: Build and Scan Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t aegiscloud-app:${{ github.sha }} ./app
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: aegiscloud-app:${{ github.sha }}
+          format: table
+          exit-code: '0'
+          ignore-unfixed: true
+          vuln-type: os
+          severity: HIGH,CRITICAL
+
+      - name: Generate Trivy JSON report
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: aegiscloud-app:${{ github.sha }}
+          format: json
+          output: trivy-report.json
+          exit-code: '0'
+          vuln-type: os
+
+      - name: Upload Trivy report
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegiscloud-trivy-report
+          path: trivy-report.json
+          retention-days: 7
