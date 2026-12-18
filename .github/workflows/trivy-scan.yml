@@ -31,7 +31,7 @@ jobs:
           docker build -t aegiscloud-app:${{ github.sha }} ./app
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: aegiscloud-app:${{ github.sha }}
           format: table
@@ -41,7 +41,7 @@ jobs:
           severity: HIGH,CRITICAL
 
       - name: Generate Trivy JSON report
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: aegiscloud-app:${{ github.sha }}
           format: json
@@ -55,4 +55,5 @@ jobs:
           name: aegiscloud-trivy-report
           path: trivy-report.json
           retention-days: 7
+
 
