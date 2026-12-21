@@ -185,3 +185,36 @@ The vulnerability results should also be reviewed periodically because new vulne
 ## 11. Conclusion
 
 Trivy was successfully integrated into the AegisCloud DevSecOps pipeline. Automated vulnerability scanning and a HIGH/CRITICAL security gate help prevent vulnerable container images from progressing through the CI/CD workflow.
+---
+
+## 12. Project Evidence and Screenshots
+
+### 12.1 Initial Container Vulnerability Scan
+
+The initial Trivy scan of Alpine 3.24.4 detected 43 vulnerabilities.
+
+![Initial Trivy scan](screenshots/01-trivy-initial-scan.webp)
+
+### 12.2 Updated Container Image Scan
+
+Evidence of the updated container image vulnerability scan.
+
+![Updated image scan](screenshots/02-trivy-updated-image-clean.webp)
+
+### 12.3 Successful GitHub Actions Workflow
+
+The GitHub Actions security scanning workflow completed successfully.
+
+![Successful GitHub Actions workflow](screenshots/03-github-actions-success.webp)
+
+### 12.4 Trivy JSON Report Artifact
+
+The JSON vulnerability report was generated and uploaded as a GitHub Actions artifact.
+
+![Trivy JSON report artifact](screenshots/04-trivy-json-artifact.webp)
+
+### 12.5 Negative Security Gate Test
+
+The intentionally vulnerable Alpine image triggered the security gate because HIGH vulnerabilities were detected.
+
+![Negative security gate test](screenshots/05-trivy-negative-security-test.webp)
