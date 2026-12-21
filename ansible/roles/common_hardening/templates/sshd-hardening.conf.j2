@@ -1,0 +1,16 @@
+# AegisCloud SSH Security Configuration
+
+PermitRootLogin {{ ssh_permit_root_login }}
+PasswordAuthentication {{ ssh_password_authentication }}
+PubkeyAuthentication {{ ssh_pubkey_authentication }}
+
+MaxAuthTries {{ ssh_max_auth_tries }}
+MaxSessions {{ ssh_max_sessions }}
+ClientAliveCountMax {{ ssh_client_alive_count_max }}
+
+X11Forwarding {{ ssh_x11_forwarding }}
+AllowAgentForwarding {{ ssh_allow_agent_forwarding }}
+AllowTcpForwarding {{ ssh_allow_tcp_forwarding }}
+TCPKeepAlive {{ ssh_tcp_keepalive }}
+
+LogLevel {{ ssh_log_level }}

@@ -1,0 +1,9 @@
+---
+- name: Validate AegisCloud common hardening role
+  hosts: localhost
+  connection: local
+  become: true
+
+  roles:
+    - common_hardening
+
