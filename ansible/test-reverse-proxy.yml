@@ -1,0 +1,8 @@
+---
+- name: Validate AegisCloud reverse proxy role
+  hosts: localhost
+  connection: local
+  become: true
+
+  roles:
+    - reverse_proxy
