@@ -1,0 +1,9 @@
+---
+- name: Validate AegisCloud storage LVM role
+  hosts: localhost
+  connection: local
+  become: true
+
+  roles:
+    - storage_lvm
+

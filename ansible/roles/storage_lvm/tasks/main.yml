@@ -1,0 +1,58 @@
+---
+- name: Verify physical volume belongs to expected volume group
+  ansible.builtin.command:
+    cmd: "pvs --noheadings -o vg_name {{ lvm_physical_volume }}"
+  register: pv_vg_check
+  changed_when: false
+  check_mode: false
+
+- name: Verify physical volume group
+  ansible.builtin.assert:
+    that:
+      - pv_vg_check.stdout | trim == lvm_volume_group
+    fail_msg: "Safety check failed: physical volume is not part of the expected volume group."
+
+- name: Verify volume group exists
+  ansible.builtin.command:
+    cmd: "vgs --noheadings -o vg_name {{ lvm_volume_group }}"
+  register: vg_check
+  changed_when: false
+  check_mode: false
+
+- name: Verify logical volumes and filesystems
+  ansible.builtin.command:
+    cmd: "blkid -s UUID -o value /dev/{{ lvm_volume_group }}/{{ item.name }}"
+  loop: "{{ lvm_logical_volumes }}"
+  register: filesystem_checks
+  changed_when: false
+  check_mode: false
+
+- name: Validate existing filesystem UUIDs
+  ansible.builtin.assert:
+    that:
+      - item.stdout | trim == item.item.uuid
+    fail_msg: "Safety check failed for logical volume {{ item.item.name }}. Expected filesystem UUID does not match."
+  loop: "{{ filesystem_checks.results }}"
+  loop_control:
+    label: "{{ item.item.name }}"
+- name: Ensure logical volume mount directories exist
+  ansible.builtin.file:
+    path: "{{ item.mount_point }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop: "{{ lvm_logical_volumes }}"
+
+- name: Ensure existing filesystems are mounted persistently
+  ansible.builtin.mount:
+    path: "{{ item.mount_point }}"
+    src: "UUID={{ item.uuid }}"
+    fstype: "{{ item.filesystem }}"
+    opts: defaults,nofail
+    dump: "0"
+    passno: "2"
+    state: mounted
+  loop: "{{ lvm_logical_volumes }}"
+  loop_control:
+    label: "{{ item.mount_point }}"

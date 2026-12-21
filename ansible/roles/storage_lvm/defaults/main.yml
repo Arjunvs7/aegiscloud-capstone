@@ -1,0 +1,14 @@
+---
+lvm_physical_volume: /dev/nvme1n1p1
+lvm_volume_group: aegiscloud_vg
+
+lvm_logical_volumes:
+  - name: app_data
+    mount_point: /appdata
+    filesystem: ext4
+    uuid: 0f97e9ac-3fcf-44aa-9bdd-4e9385d359e5
+
+  - name: backup_data
+    mount_point: /backupdata
+    filesystem: ext4
+    uuid: 8b657b2a-91cb-4d23-b6d1-387780db9909
