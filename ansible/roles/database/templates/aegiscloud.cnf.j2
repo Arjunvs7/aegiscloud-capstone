@@ -1,0 +1,11 @@
+[mysqld]
+bind-address = {{ database_bind_address }}
+port = {{ database_port }}
+
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+max_connections = 100
+skip_name_resolve = ON
+
+local_infile = OFF

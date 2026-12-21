@@ -1,0 +1,45 @@
+---
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install MariaDB and Python database dependencies
+  ansible.builtin.apt:
+    name:
+      - "{{ database_package_name }}"
+      - python3-pymysql
+    state: present
+
+- name: Deploy AegisCloud MariaDB configuration
+  ansible.builtin.template:
+    src: aegiscloud.cnf.j2
+    dest: "{{ database_config_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart MariaDB
+
+- name: Ensure MariaDB service is enabled and running
+  ansible.builtin.systemd:
+    name: "{{ database_service_name }}"
+    enabled: true
+    state: started
+- name: Create AegisCloud application database
+  community.mysql.mysql_db:
+    name: "{{ database_name }}"
+    state: present
+    login_user: "{{ database_login_user }}"
+    login_unix_socket: "{{ database_login_unix_socket }}"
+
+- name: Create AegisCloud application database user
+  community.mysql.mysql_user:
+    name: "{{ database_user }}"
+    host: "{{ database_host }}"
+    password: "{{ database_app_password }}"
+    priv: "{{ database_name }}.*:ALL"
+    state: present
+    login_user: "{{ database_login_user }}"
+    login_unix_socket: "{{ database_login_unix_socket }}"
+    append_privs: false
+  no_log: true

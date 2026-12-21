@@ -1,0 +1,11 @@
+---
+- name: Validate AegisCloud database role
+  hosts: localhost
+  connection: local
+  become: true
+
+  vars_files:
+    - inventory/group_vars/database/vault.yml
+
+  roles:
+    - database

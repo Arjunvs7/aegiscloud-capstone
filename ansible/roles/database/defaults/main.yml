@@ -1,0 +1,14 @@
+---
+database_package_name: mariadb-server
+database_service_name: mariadb
+
+database_name: aegiscloud_db
+database_user: aegiscloud_app
+database_host: "10.20.11.%"
+
+database_bind_address: "0.0.0.0"
+database_port: 3306
+
+database_config_file: /etc/mysql/mariadb.conf.d/99-aegiscloud.cnf
+database_login_user: root
+database_login_unix_socket: /run/mysqld/mysqld.sock
