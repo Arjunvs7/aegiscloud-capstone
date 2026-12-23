@@ -1,3 +1,4 @@
+
 resource "aws_security_group" "bastion" {
   name        = "aegiscloud-bastion-sg"
   description = "Allow SSH from administrator IP only"
@@ -22,6 +23,7 @@ resource "aws_security_group" "bastion" {
     Name = "AegisCloud-Bastion-SG"
   }
 }
+
 resource "aws_security_group" "proxy" {
   name        = "aegiscloud-proxy-sg"
   description = "Allow public HTTP and HTTPS traffic"
@@ -43,6 +45,14 @@ resource "aws_security_group" "proxy" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  ingress {
+    description     = "SSH from Bastion for Ansible"
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
+    security_groups = [aws_security_group.bastion.id]
+  }
+
   egress {
     from_port   = 0
     to_port     = 0
@@ -54,6 +64,7 @@ resource "aws_security_group" "proxy" {
     Name = "AegisCloud-Proxy-SG"
   }
 }
+
 resource "aws_security_group" "application" {
   name        = "aegiscloud-application-sg"
   description = "Allow application traffic from proxy"
@@ -78,6 +89,7 @@ resource "aws_security_group" "application" {
     Name = "AegisCloud-Application-SG"
   }
 }
+
 resource "aws_security_group" "database" {
   name        = "aegiscloud-database-sg"
   description = "Allow MySQL traffic from application tier only"

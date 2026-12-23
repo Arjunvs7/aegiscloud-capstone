@@ -10,7 +10,8 @@ terraform {
 }
 
 provider "aws" {
-  region = "eu-north-1"
+  region  = "eu-north-1"
+  profile = "aegiscloud"
 
   default_tags {
     tags = {
