@@ -1,0 +1,7 @@
+---
+- name: Apply AegisCloud Proxy security hardening
+  hosts: proxy_servers
+  become: true
+
+  roles:
+    - proxy_hardening

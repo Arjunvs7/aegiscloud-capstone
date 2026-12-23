@@ -1,0 +1,6 @@
+[sshd]
+enabled = true
+backend = systemd
+maxretry = {{ proxy_fail2ban_maxretry }}
+findtime = {{ proxy_fail2ban_findtime }}
+bantime = {{ proxy_fail2ban_bantime }}

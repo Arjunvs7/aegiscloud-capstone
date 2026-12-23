@@ -1,0 +1,24 @@
+---
+# UFW firewall settings
+proxy_ufw_default_incoming: deny
+proxy_ufw_default_outgoing: allow
+
+proxy_ssh_allowed_ip: "10.20.1.61"
+proxy_ssh_port: 22
+
+proxy_allowed_ports:
+  - 80
+  - 443
+
+# Fail2Ban SSH protection
+proxy_fail2ban_maxretry: 5
+proxy_fail2ban_findtime: 600
+proxy_fail2ban_bantime: 600
+
+# Auditd rules
+proxy_audit_rules:
+  - '-w /etc/passwd -p wa -k identity'
+  - '-w /etc/group -p wa -k identity'
+  - '-w /etc/shadow -p wa -k identity'
+  - '-w /etc/sudoers -p wa -k sudo_changes'
+  - '-w /etc/ssh/sshd_config -p wa -k ssh_changes'

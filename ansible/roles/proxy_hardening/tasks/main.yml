@@ -1,0 +1,69 @@
+---
+- name: Install Proxy security packages
+  ansible.builtin.apt:
+    name:
+      - ufw
+      - fail2ban
+      - unattended-upgrades
+      - auditd
+      - audispd-plugins
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Set UFW default incoming policy
+  community.general.ufw:
+    direction: incoming
+    policy: "{{ proxy_ufw_default_incoming }}"
+
+- name: Set UFW default outgoing policy
+  community.general.ufw:
+    direction: outgoing
+    policy: "{{ proxy_ufw_default_outgoing }}"
+
+- name: Allow SSH from Bastion only
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: "{{ proxy_ssh_allowed_ip }}"
+    port: "{{ proxy_ssh_port }}"
+    proto: tcp
+
+- name: Allow public HTTP and HTTPS
+  community.general.ufw:
+    rule: allow
+    direction: in
+    port: "{{ item }}"
+    proto: tcp
+  loop: "{{ proxy_allowed_ports }}"
+
+- name: Enable UFW firewall
+  community.general.ufw:
+    state: enabled
+
+- name: Enable and start Proxy security services
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - fail2ban
+    - unattended-upgrades
+    - auditd
+- name: Deploy Fail2Ban SSH jail configuration
+  ansible.builtin.template:
+    src: sshd.local.j2
+    dest: /etc/fail2ban/jail.d/aegiscloud-sshd.local
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Fail2Ban
+
+- name: Deploy persistent audit rules
+  ansible.builtin.template:
+    src: aegiscloud.rules.j2
+    dest: /etc/audit/rules.d/aegiscloud.rules
+    owner: root
+    group: root
+    mode: '0640'
+  notify: Load audit rules
